@@ -1,0 +1,191 @@
+/* dashboard.css */
+
+/* --- Global Styles & Variables --- */
+:root {
+  --primary-bg: #1e1e1e; /* Darker background for the page */
+  --content-bg: #252526; /* Background for main content areas/columns */
+  --card-bg: #2d2d30;    /* Background for individual cards */
+  --border-color: #4a4a4f; /* Subtle border color */
+  --text-primary: #d4d4d4; /* Primary text color (off-white) */
+  --text-secondary: #a0a0a0; /* Secondary text color (grey) */
+  --accent-color: #007acc;  /* A nice blue for accents (e.g., headings, links) */
+  --heading-color: #cccccc; /* Slightly brighter for main headings */
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+                 Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --card-hover-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+  --border-radius: 6px;
+  --transition-speed: 0.2s;
+
+  /* ... (all your existing variables) ... */
+  --accent-color-rgb: 0, 122, 204; /* RGB equivalent of #007acc */
+  /* ... (rest of your variables) ... */
+}
+
+body { 
+  background-color: var(--primary-bg);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  margin: 0;
+  padding: 20px; /* Add some padding around the dashboard */
+  box-sizing: border-box;
+}
+
+/* --- Dashboard Container --- */
+#dashboard {
+  display: flex;
+  gap: 25px; /* Spacing between columns */
+  max-width: 1400px; /* Optional: constrain width for very wide screens */
+  margin: 20px auto; /* Center the dashboard */
+  display: flex; /* This arranges child elements in a row by default */
+  gap: 25px;
+  max-width: 1400px; /* The dashboard has a maximum width */
+  margin: 20px auto; /* This centers the dashboard on the page */
+}
+
+/* --- Columns (aside, main) --- */
+#dashboard > aside,
+#dashboard > main {
+  background-color: var(--content-bg);
+  padding: 25px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 1px 5px rgba(0,0,0,0.2);
+  min-width: 280px; /* Ensure columns don't get too squished */
+}
+
+#dashboard > main {
+  flex: 2.5; /* User repositories section takes more space */
+}
+
+#dashboard > aside {
+  flex: 1.5; /* Suggested and Events take less space */
+}
+
+/* --- Section Headings (h3) --- */
+h3 {
+  color: var(--accent-color);
+  margin-top: 0;
+  margin-bottom: 25px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 1.6em;
+  font-weight: 600;
+}
+
+/* --- Card Styling (for repositories) --- */
+.repo-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 18px;
+  margin-bottom: 18px;
+  box-shadow: var(--card-shadow);
+  transition: transform var(--transition-speed) ease-in-out,
+              box-shadow var(--transition-speed) ease-in-out;
+}
+
+.repo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-hover-shadow);
+}
+
+/* Repository Card Specifics */
+.repo-card h4 {
+  margin-top: 0;
+  margin-bottom: 6px;
+  color: var(--heading-color);
+  font-size: 1.25em; /* Repo name */
+  font-weight: 500;
+}
+
+.repo-card .repo-owner {
+  font-size: 0.9em;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  font-weight: 400;
+}
+
+.repo-card .repo-owner i {
+  color: var(--accent-color); /* Make owner username stand out a bit */
+  font-style: normal; /* Or keep italic: font-style: italic; */
+  font-weight: 500;
+}
+
+.repo-card p { /* Description */
+  color: var(--text-primary);
+  font-size: 0.95em;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* --- Upcoming Events List --- */
+#dashboard > aside ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+#dashboard > aside li {
+  background-color: var(--card-bg);
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: var(--border-radius);
+  border-left: 4px solid var(--accent-color); /* Accent border for events */
+  color: var(--text-secondary);
+  font-size: 0.95em;
+  box-shadow: var(--card-shadow);
+  transition: transform var(--transition-speed) ease-in-out,
+              box-shadow var(--transition-speed) ease-in-out;
+}
+
+#dashboard > aside li:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--card-hover-shadow);
+}
+
+#dashboard > aside li p {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+/* --- Message for No Data --- */
+.no-data-message {
+  color: var(--text-secondary);
+  font-style: italic;
+  padding: 25px;
+  text-align: center;
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  margin-top: 10px;
+}
+
+
+
+#search { 
+  margin-bottom: 25px; /* Space below the search box, aligning with h3 margin-bottom */
+  width: 100%;      /* Ensure the container takes full available width */
+}
+
+#search input[type="text"] {
+  width: 100%; /* Make input field take full width of its #search container */
+  padding: 12px 18px; /* Generous padding for a modern feel */
+  font-size: 1em; /* Consistent font size */
+  color: var(--text-primary);
+  background-color: var(--card-bg); /* Using card background for consistency */
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius); /* Use the global border-radius */
+  box-sizing: border-box; /* Ensures padding and border don't expand the width */
+  transition: border-color var(--transition-speed) ease-in-out,
+  box-shadow var(--transition-speed) ease-in-out;
+  outline: none; /* Remove default browser outline */
+}
+
+#search input[type="text"]::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.8; /* Slightly more visible placeholder */
+}
+
+#search input[type="text"]:focus {
+  border-color: var(--accent-color); /* Highlight with accent color on focus */
+  box-shadow: 0 0 0 3px rgba(var(--accent-color-rgb), 0.25); /* Subtle glow effect */
+}

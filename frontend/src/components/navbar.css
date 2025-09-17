@@ -1,0 +1,153 @@
+/* Navbar.css */
+
+/* --- Navbar Container --- */
+nav {
+  background-color: var(--content-bg, #252526); /* Use dashboard variable or fallback */
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid var(--border-color, #4a4a4f);
+  position: sticky; /* Makes the navbar stick to the top */
+  top: 0;
+  z-index: 1000; /* Ensures navbar stays on top of other content */
+  height: 70px; /* Fixed height for the navbar */
+  box-sizing: border-box;
+}
+
+/* --- Logo Section (Left Side) --- */
+nav > a:first-child { /* Targets the Link wrapping the logo */
+  text-decoration: none; /* Remove underline from the logo link */
+}
+
+nav > a:first-child > div { /* The div containing image and h3 */
+  display: flex;
+  align-items: center;
+  gap: 12px; /* Space between logo image and text */
+}
+
+nav > a:first-child img {
+  height: 40px; /* Adjust size as needed */
+  width: 40px;
+  border-radius: 50%; /* Make it circular if it's a square mark, or remove if not desired */
+  transition: transform var(--transition-speed, 0.2s) ease-in-out;
+}
+
+nav > a:first-child:hover img {
+  transform: scale(1.1) rotate(5deg); /* Slight hover effect on logo */
+}
+
+nav > a:first-child h3 {
+  color: var(--heading-color, #cccccc);
+  font-size: 1.5em; /* Adjust size as needed */
+  font-weight: 600;
+  margin: 0; /* Remove default margin from h3 */
+  letter-spacing: 0.5px;
+}
+
+/* --- Navigation Links Section (Right Side) --- */
+nav > div:last-child { /* The div containing "Create" and "Profile" links */
+  display: flex;
+  align-items: center;
+  gap: 25px; /* Space between navigation links */
+}
+
+nav > div:last-child a {
+  text-decoration: none;
+  color: var(--text-primary, #d4d4d4);
+  font-size: 1.05em;
+  font-weight: 500;
+  padding: 8px 15px;
+  border-radius: var(--border-radius, 6px);
+  transition: background-color var(--transition-speed, 0.2s) ease-in-out,
+              color var(--transition-speed, 0.2s) ease-in-out,
+              transform var(--transition-speed, 0.2s) ease-in-out;
+  position: relative; /* For pseudo-element underline effect */
+}
+
+nav > div:last-child a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px; /* Position the underline slightly below the text */
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--accent-color, #007acc);
+  transition: width var(--transition-speed, 0.2s) ease-in-out;
+}
+
+nav > div:last-child a:hover {
+  color: var(--accent-color, #007acc); /* Highlight color on hover */
+  /* background-color: var(--card-bg, #2d2d30); /* Subtle background on hover */
+}
+
+nav > div:last-child a:hover::after {
+  width: 70%; /* Width of the underline on hover */
+}
+
+/* Style for the <p> tags inside Links, if you prefer to keep them */
+nav > div:last-child a p {
+  margin: 0; /* Remove default paragraph margins */
+}
+
+/* Optional: Active link styling (if you use NavLink and an 'active' class) */
+/*
+nav > div:last-child a.active {
+  color: var(--accent-color, #007acc);
+  font-weight: 700;
+}
+
+nav > div:last-child a.active::after {
+  width: 70%;
+}
+*/
+
+/* --- Responsive Considerations (Simple Example) --- */
+@media (max-width: 768px) {
+  nav {
+    padding: 10px 15px;
+    height: auto; /* Allow height to adjust */
+    flex-direction: column; /* Stack items vertically on small screens */
+    gap: 15px;
+  }
+
+  nav > a:first-child img {
+    height: 35px;
+    width: 35px;
+  }
+
+  nav > a:first-child h3 {
+    font-size: 1.3em;
+  }
+
+  nav > div:last-child {
+    gap: 15px; /* Reduce gap between links */
+    width: 100%;
+    justify-content: center; /* Center links when stacked */
+  }
+
+  nav > div:last-child a {
+    font-size: 1em;
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  nav > a:first-child > div {
+    gap: 8px; /* Further reduce gap for very small screens */
+  }
+  nav > a:first-child h3 {
+    font-size: 1.1em; /* Smaller logo text */
+  }
+  nav > div:last-child {
+    flex-direction: column; /* Stack links vertically */
+    align-items: center;
+    gap: 10px;
+  }
+  nav > div:last-child a {
+    width: 80%; /* Make links take more width for easier tapping */
+    text-align: center;
+  }
+}
