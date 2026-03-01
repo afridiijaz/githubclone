@@ -1,0 +1,26 @@
+node_modules/
+.env
+.env.local
+.env.development
+.env.production
+
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# Build output
+dist/
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/
+.idea/
+
+# Misc
+*.suo
+*.sw?
